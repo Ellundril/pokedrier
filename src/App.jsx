@@ -1,17 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Entete from "./entete/entete.jsx";
 import Case from "./case/case.jsx";
+import Calendrier from "./calendrier.jsx";
 
 function App() {
+  const { pokemonsOuverts, setPokemonOuverts } = useState([]);
+  const { caseOpen, setCaseOpen } = useState(false);
   return (
     <>
       <Entete></Entete>
-      <Case
-        number="1"
-        action={() => {
-          console.log("case 1");
-        }}
-      ></Case>
+      <section className="calendrier">
+        <Calendrier></Calendrier>
+      </section>
     </>
   );
 }
