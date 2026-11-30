@@ -2,5 +2,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
   gap: 20px;
+  background-color: yellow;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
 }
