@@ -22,19 +22,17 @@ function App() {
       return alert("Que d'impatience ... ");
       // cases[numeroCase].open = true;
     }
-    console.log(numeroCase);
+
     getPokemon(numeroCase * 3);
   }
 
   function ajoutPokemon(pokemon) {
     setListePokemon((previous) => [...previous, pokemon]);
-    console.log(listePokemon);
     return listePokemon;
   }
   async function getPokemon(numero) {
     try {
       const response = await fetch(URL + numero);
-      console.log(URL + numero);
       if (!response.ok) {
         throw new Error(`Une erreur est survenue : ${response.status}`);
       }
