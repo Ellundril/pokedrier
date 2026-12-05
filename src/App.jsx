@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import Entete from "./entete/entete.jsx";
 import Case from "./case/case.jsx";
-import Calendrier from "./calendrier.jsx";
 import Pokemon from "./Pokemon.jsx";
-import Card from "./Card.jsx";
+import Collection from "./Collection.jsx";
 import { formaterDonnee, setupCases } from "./utils.js";
 
 const date = new Date();
@@ -12,8 +11,9 @@ const today = date.getDate();
 function App() {
   // const [pokemonsOuverts, setPokemonOuverts] = useState([]);
   const [newPokemon, setNewPokemon] = useState(null);
-  const [numero, setNumero] = useState(0);
+  // const [numero, setNumero] = useState(0);
   const [cases, setCases] = useState([]);
+  const [listePokemon, setListePokemon] = useState([]);
 
   const URL = `https://tyradex.app/api/v1/pokemon/`;
 
@@ -26,17 +26,20 @@ function App() {
     getPokemon(numeroCase * 3);
   }
 
+  function ajoutPokemon(pokemon) {
+    setListePokemon((previous) => [...previous, pokemon]);
+    return listePokemon;
+  }
   async function getPokemon(numero) {
     try {
       const response = await fetch(URL + numero);
-      console.log(URL);
       if (!response.ok) {
         throw new Error(`Une erreur est survenue : ${response.status}`);
       }
       const result = await response.json();
       const pokemon = formaterDonnee(result);
       setNewPokemon(pokemon);
-      console.log(pokemon);
+      setListePokemon((previous) => [...previous, pokemon]);
     } catch (erreur) {
       console.error(erreur.message);
     } finally {
@@ -61,22 +64,9 @@ function App() {
           ></Case>
         ))}
       </section>
-
-      {newPokemon !== null ? (
-        <div className="pokemon">
-          <h2 className="nom">{newPokemon.nom}</h2>
-          <img
-            src={newPokemon.image}
-            alt={newPokemon.nom}
-            height="75"
-            width="75"
-          />
-          {newPokemon.types[0] && (
-            <p className="types">{newPokemon.types[0].name}</p>
-          )}
-        </div>
-      ) : (
-        ""
+      {newPokemon !== null ? <Pokemon objet={newPokemon}></Pokemon> : ""}
+      {newPokemon !== null && (
+        <Collection listePokemon={listePokemon}></Collection>
       )}
     </>
   );
